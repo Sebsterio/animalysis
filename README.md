@@ -17,6 +17,18 @@ $ heroku login // Opens browser
 $ heroku git:remote -a animalysis
 ```
 
+### Client only
+
+Builds on Node 26. The app still needs the backend at runtime.
+
+```
+$ npm run client-install
+$ npm run client-build // Output: client/build
+$ npm run client // Dev server
+```
+
+Building with `CI=true` (Netlify default) fails on lint warnings.
+
 ### Develop
 
 ```
