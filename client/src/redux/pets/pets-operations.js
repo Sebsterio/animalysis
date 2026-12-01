@@ -6,7 +6,7 @@ import { getClinicId } from "redux/clinic/clinic-selectors";
 import { getPetId } from "redux/survey/survey-selectors";
 import { clear as clearSurvey } from "redux/survey/survey-actions";
 import { modify as modifyUser } from "redux/user/user-actions";
-import { getIsVet, getIsDemo } from "redux/user/user-selectors";
+import { getIsVet, getIsReadOnly } from "redux/user/user-selectors";
 import { error } from "redux/error/error-operations";
 
 import { simplifyReports, simplifyPets, excludeDemoPet } from "./pets-utils";
@@ -113,7 +113,7 @@ export const syncPets = () => (dispatch, getState) => {
 export const addReportToPet = (data) => (dispatch, getState) => {
 	const state = getState();
 	const isVet = getIsVet(state);
-	const isDemo = getIsDemo(state);
+	const isDemo = getIsReadOnly(state);
 	dispatch($.addReportToPet(data));
 	if (isVet || isDemo) return;
 

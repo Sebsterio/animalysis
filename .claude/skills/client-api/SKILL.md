@@ -37,9 +37,9 @@ Sync endpoints: **status 201 = up to date, body ignored**; 200 = use body. `-` =
 | /survey/publish | publishSurvey | {surveyData,datePublished,clinicId} | whole |
 | /survey/ | syncSurvey | {datePublished,clinicId} | 201, or whole |
 
-Other network: `components/FileInput.jsx` uploads to Cloudinary with `fetch`; `styles/_fonts.scss` loads Google Fonts.
+Other network: `components/FileInput.jsx` uploads to Cloudinary with `fetch` (data URL in static demo); `styles/_fonts.scss` loads Google Fonts.
 
-Static demo builds answer all of these in `client/src/staticDemo/adapter.js`; add new endpoints there too.
+Static demo builds (the default) answer all of these in `client/src/staticDemo/adapter.js`; add new endpoints there too.
 
 Entry points: `App` calls `syncData` on mount (no-op unless signed in). `pages/Demo` signs out on mount; its buttons sign in as `pet-owner@animalysis.com` or `vet@animalysis.com`, which hits `/user/sign-in` and the syncs after it.
 Existing demo pieces: `pets/demoPet.js`, `addDemoPet`, user `demo` flag (`?write` toggles it), `demoOnly` routes. redux-persist saves the store to local storage (`root-reducer.js`), except `error` and `reportsHistory`.

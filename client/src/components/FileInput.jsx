@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { withError } from "HOC";
+import { IS_STATIC_DEMO } from "staticDemo";
+import { getImageDataUrl } from "utils/image";
 import { Button } from "@material-ui/core";
 
 // NOTE: `disabled` prop must be in both input and button
@@ -22,6 +24,11 @@ export const FileInput = withError(
 			setUploading(true);
 			try {
 				const file = e.target.files[0];
+				if (IS_STATIC_DEMO) {
+					const value = await getImageDataUrl(file);
+					onChange({ target: { name, value, type: "file" } });
+					return setUploading(false);
+				}
 				const data = new FormData();
 				data.append("file", file);
 				data.append("upload_preset", "ml_default");

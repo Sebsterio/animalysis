@@ -1,3 +1,5 @@
+import { IS_STATIC_DEMO } from "staticDemo";
+
 export const getUser = (state) => state.user;
 
 export const getIsAuthenticated = (state) => !!getUser(state).token;
@@ -20,5 +22,8 @@ export const getIsVet = (state) => {
 export const getIsSuperuser = (state) => getType(state) === "superuser";
 
 export const getIsDemo = (state) => getUser(state).demo;
+
+// Static demo has its own db, so demo users can write to it
+export const getIsReadOnly = (state) => getIsDemo(state) && !IS_STATIC_DEMO;
 
 export const getEmail = (state) => getUser(state).email;

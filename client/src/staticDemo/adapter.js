@@ -19,7 +19,7 @@ const save = (db) => {
 	}
 };
 
-// Read before each request: ESC key clears localStorage (see App.jsx)
+// Read before each request, in case localStorage was cleared
 const load = () => {
 	let db = memoryDb;
 	try {
@@ -32,6 +32,9 @@ const load = () => {
 	save(newDb);
 	return newDb;
 };
+
+// Seed again
+export const resetDb = () => save({ version: SEED_VERSION, ...makeSeed() });
 
 // ------------------------- Helpers ---------------------------
 
@@ -109,11 +112,15 @@ const privateRoutes = {
 			? upToDate()
 			: ok(getUserRes(db, user)),
 
-	"POST /user/update": ({ body, user }) => {
-		const { clinicId, clinicInfo, type } = body;
-		["firstName", "surname", "phone"].forEach((key) => {
-			if (body[key] !== undefined) user.profile[key] = body[key];
-		});
+	"POST /user/update": ({ db, body, user }) => {
+		const { profile, clinicId, clinicInfo, type } = body;
+		if (profile) {
+			Object.assign(user.profile, profile);
+			// Vets see owner's details in pets
+			db.pets
+				.filter(({ userId }) => userId === user.id)
+				.forEach((pet) => Object.assign(pet.owner, profile));
+		}
 		if (clinicId !== undefined) user.clinicId = clinicId;
 		if (clinicInfo !== undefined) user.clinicInfo = clinicInfo;
 		if (type !== undefined) user.type = type;

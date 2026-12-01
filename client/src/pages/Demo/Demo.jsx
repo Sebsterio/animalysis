@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 
 import Button from "@material-ui/core/Button";
@@ -8,7 +8,7 @@ import Icon from "@material-ui/core/Icon";
 
 import { Page, LinkBlock, Copyright } from "components";
 
-import { IS_STATIC_DEMO } from "staticDemo";
+import { IS_STATIC_DEMO, resetStaticDemo } from "staticDemo";
 import Logo from "assets/logo_blue.svg";
 
 const useStyles = makeStyles((theme) => ({
@@ -30,6 +30,13 @@ export const Demo = ({ history, signIn, signOut }) => {
 	useEffect(() => {
 		signOut();
 	}, [signOut]);
+
+	const [isReset, setIsReset] = useState(false);
+
+	const reset = () => {
+		resetStaticDemo();
+		setIsReset(true);
+	};
 
 	const runDemo = (email, password) => {
 		signIn({ email, password });
@@ -59,6 +66,7 @@ export const Demo = ({ history, signIn, signOut }) => {
 					</Typography>
 					<Typography gutterBottom>
 						Here you can explore the app in offline mode.
+						{IS_STATIC_DEMO && " Your changes are saved in this browser only."}
 						{!IS_STATIC_DEMO &&
 							" You can switch to the full version at any time by signing out."}
 					</Typography>
@@ -80,6 +88,16 @@ export const Demo = ({ history, signIn, signOut }) => {
 						children="Vet Demo"
 						onClick={runVetDemo}
 					/>
+
+					{IS_STATIC_DEMO && (
+						<Button
+							fullWidth
+							size="small"
+							children={isReset ? "Demo data reset" : "Reset demo data"}
+							onClick={reset}
+							disabled={isReset}
+						/>
+					)}
 
 					{!IS_STATIC_DEMO && (
 						<LinkBlock

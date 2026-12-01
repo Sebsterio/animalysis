@@ -6,7 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import CssBaseline from "@material-ui/core/CssBaseline";
 
 import { store, persistor } from "redux/store";
-import "staticDemo";
+import { IS_STATIC_DEMO } from "staticDemo";
 import * as serviceWorker from "./serviceWorker";
 
 import { App } from "App";
@@ -26,4 +26,5 @@ ReactDOM.render(
 	document.getElementById("root")
 );
 
-serviceWorker.register();
+if (IS_STATIC_DEMO) serviceWorker.unregister();
+else serviceWorker.register();

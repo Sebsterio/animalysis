@@ -29,6 +29,7 @@ export const App = ({
 }) => {
 	// TEMP: clear localStorage on ESC key (ends session on page refresh)
 	useEffect(() => {
+		if (IS_STATIC_DEMO) return;
 		const ESCAPE_KEY = 27;
 		const clearStorage = (e) =>
 			e.keyCode === ESCAPE_KEY ? localStorage.clear() : null;

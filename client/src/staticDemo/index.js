@@ -1,7 +1,9 @@
 import axios from "axios";
-import { staticDemoAdapter } from "./adapter";
+import { staticDemoAdapter, resetDb } from "./adapter";
 
-// Build-time flag: run without a backend (set in netlify.toml)
-export const IS_STATIC_DEMO = process.env.REACT_APP_STATIC_DEMO === "true";
+// Run without a backend, unless built with REACT_APP_STATIC_DEMO=false
+export const IS_STATIC_DEMO = process.env.REACT_APP_STATIC_DEMO !== "false";
 
 if (IS_STATIC_DEMO) axios.defaults.adapter = staticDemoAdapter;
+
+export const resetStaticDemo = resetDb;

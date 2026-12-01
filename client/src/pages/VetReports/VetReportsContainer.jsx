@@ -1,7 +1,7 @@
 import React from "react";
 import { connect } from "react-redux";
 
-import { getIsDemo } from "redux/user/user-selectors";
+import { getIsReadOnly } from "redux/user/user-selectors";
 import {
 	setRows,
 	toggleSeenHidden,
@@ -20,7 +20,7 @@ import { VetReports } from "./VetReports";
 const mapStateToProps = (state) => ({
 	query: state.reportsHistory.query,
 	seenHidden: state.reportsHistory.seenHidden,
-	isDemo: getIsDemo(state),
+	isDemo: getIsReadOnly(state),
 });
 
 const mapDispatchToProps = (dispatch) => ({
