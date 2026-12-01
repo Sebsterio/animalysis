@@ -12,3 +12,4 @@ export * from "./Stack";
 export * from "./LinkBlock";
 export * from "./ReportsList";
 export * from "./Dictionary";
+export { useStyles } from "./Nav"; // resolves conflicting star exports
