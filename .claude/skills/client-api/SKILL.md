@@ -1,6 +1,6 @@
 ---
 name: client-api
-description: Map of every backend call the client makes (endpoint, caller, request, response). Use when decoupling the client from the server or building the demo-mode local-storage replacement, instead of reading the operations files.
+description: Map of every backend call the client makes (endpoint, caller, request, response) and how the static demo answers them. Use before changing API calls, the demo adapter or its seed data, instead of reading the operations files.
 ---
 
 All in `client/src/redux/`, via `axios`. POST unless noted; bodies are JSON strings. Auth header `x-auth-token` (`utils/ajax.js`).
@@ -37,9 +37,7 @@ Sync endpoints: **status 201 = up to date, body ignored**; 200 = use body. `-` =
 | /survey/publish | publishSurvey | {surveyData,datePublished,clinicId} | whole |
 | /survey/ | syncSurvey | {datePublished,clinicId} | 201, or whole |
 
-Other network: `components/FileInput.jsx` uploads to Cloudinary with `fetch` (data URL in static demo); `styles/_fonts.scss` loads Google Fonts.
-
-Static demo builds (the default) answer all of these in `client/src/staticDemo/adapter.js`; add new endpoints there too.
-
-Entry points: `App` calls `syncData` on mount (no-op unless signed in). `pages/Demo` signs out on mount; its buttons sign in as `pet-owner@animalysis.com` or `vet@animalysis.com`, which hits `/user/sign-in` and the syncs after it.
-Existing demo pieces: `pets/demoPet.js`, `addDemoPet`, user `demo` flag (`?write` toggles it), `demoOnly` routes. redux-persist saves the store to local storage (`root-reducer.js`), except `error` and `reportsHistory`.
+Static demo: `staticDemo/adapter.js` answers all of the above; add new endpoints there. Two users (owner, vet) share one db (`staticDemo:db`), seeded by `seed.js` (survey shape and records).
+Other network: `components/FileInput.jsx` (Cloudinary; data URL in static demo), `styles/_fonts.scss` (Google Fonts).
+Flow: `App` calls `syncData` on mount. `pages/Demo` signs out on mount; its buttons call `signIn`, then pets, reports and survey sync. redux-persist keeps the store in `persist:root`, except `error` and `reportsHistory`.
+Report `alert`: 1-4 (green to red). Pets need `owner` in vet mode.

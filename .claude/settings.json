@@ -10,5 +10,19 @@
 			"Bash(git commit*)"
 		],
 		"deny": ["Read(**/node_modules/**)", "Read(**/package-lock.json)", "Read(**/build/**)", "Read(**/dist/**)"]
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"",
+						"timeout": 10
+					}
+				]
+			}
+		]
 	}
 }

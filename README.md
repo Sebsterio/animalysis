@@ -19,7 +19,7 @@ $ heroku git:remote -a animalysis
 
 ### Client only
 
-Builds on Node 26. The app still needs the backend at runtime.
+Builds on Node 26. Runs as a static demo without the backend, unless built with `REACT_APP_STATIC_DEMO=false`.
 
 ```
 $ npm run client-install
@@ -27,7 +27,7 @@ $ npm run client-build // Output: client/build
 $ npm run client // Dev server
 ```
 
-Building with `CI=true` (Netlify default) fails on lint warnings.
+Building with `CI=true` fails on lint warnings (`netlify.toml` clears it).
 
 ### Develop
 
