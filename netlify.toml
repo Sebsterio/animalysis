@@ -1,0 +1,15 @@
+# Static demo (client only, no backend)
+[build]
+  base = "client"
+  publish = "build"
+  # "CI=" stops lint warnings from failing the build
+  command = "CI= npm run build"
+
+[build.environment]
+  NODE_VERSION = "26"
+  REACT_APP_STATIC_DEMO = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

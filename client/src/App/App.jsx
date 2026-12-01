@@ -5,6 +5,7 @@ import { Spinner } from "components";
 import { Navbar, ErrorAlert } from "./components";
 import { Account, Demo, NotFound } from "pages";
 import { clientRoutes, vetRoutes, suRoutes } from "routes";
+import { IS_STATIC_DEMO } from "staticDemo";
 import { useStyles } from "./App-styles";
 
 /*******************************
@@ -79,7 +80,11 @@ export const App = ({
 
 				<main className={c.main} onClick={handleMainClick}>
 					{/* NOTE: Don't use Fragment between Routes and Switch */}
-					{!authenticated ? (
+					{!authenticated && IS_STATIC_DEMO ? (
+						// No accounts without a backend
+						// NOTE: Don't redirect to /demo (Demo pushes "/" before sign-in ends)
+						<Route component={Demo} />
+					) : !authenticated ? (
 						// Enforce authentication
 						<Switch>
 							<Route path="/demo" component={Demo} />

@@ -8,6 +8,7 @@ import Icon from "@material-ui/core/Icon";
 
 import { Page, LinkBlock, Copyright } from "components";
 
+import { IS_STATIC_DEMO } from "staticDemo";
 import Logo from "assets/logo_blue.svg";
 
 const useStyles = makeStyles((theme) => ({
@@ -57,8 +58,9 @@ export const Demo = ({ history, signIn, signOut }) => {
 						Welcome to the demo!
 					</Typography>
 					<Typography gutterBottom>
-						Here you can explore the app in offline mode. You can switch to the
-						full version at any time by signing out.
+						Here you can explore the app in offline mode.
+						{!IS_STATIC_DEMO &&
+							" You can switch to the full version at any time by signing out."}
 					</Typography>
 
 					<div></div>
@@ -79,12 +81,14 @@ export const Demo = ({ history, signIn, signOut }) => {
 						onClick={runVetDemo}
 					/>
 
-					<LinkBlock
-						children="Switch to full version"
-						to="/"
-						variant="body2"
-						className={c.link}
-					/>
+					{!IS_STATIC_DEMO && (
+						<LinkBlock
+							children="Switch to full version"
+							to="/"
+							variant="body2"
+							className={c.link}
+						/>
+					)}
 				</>
 			}
 			footer={<Copyright />}

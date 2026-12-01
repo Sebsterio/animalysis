@@ -9,9 +9,10 @@ Goal: static Netlify deploy of the client in demo mode. No backend ever runs.
 
 ## State (2026-12)
 
-- Builds on Node 26: react-scripts 5 (webpack 5), `sass`. Rendering not verified; the client still needs the backend. Next step: decouple it.
+- Builds on Node 26: react-scripts 5 (webpack 5), `sass`.
+- Static demo: `REACT_APP_STATIC_DEMO=true` at build time (set in `netlify.toml`) swaps the axios adapter for `client/src/staticDemo` (localStorage db; bump `SEED_VERSION` when changing seed data). Verified in a browser locally, not yet deployed.
 - Verify with the `client-check` skill, not raw npm output. Backend call map: `client-api` skill; update it when calls change.
 - Keep redux 4.x (v5 `exports` may break `redux/...` imports from `src/redux`), React 16, MUI 4, sass 1.x.
 - `components/index.js` uses star exports: duplicate export names fail the build.
-- Netlify sets `CI=true`: 3 existing lint warnings fail the build there.
+- Netlify sets `CI=true`: 3 existing lint warnings would fail the build there; `netlify.toml` clears it.
 - react-scripts 5 generates no service worker here, so offline caching is gone.
