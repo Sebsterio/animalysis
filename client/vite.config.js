@@ -32,5 +32,9 @@ export default defineConfig({
 	css: { preprocessorOptions: { scss: { silenceDeprecations: ["import"] } } },
 	build: { outDir: "build" },
 	server: { proxy: { "/api": "http://localhost:5000" } },
-	test: { environment: "jsdom" },
+	test: {
+		environment: "jsdom",
+		setupFiles: ["./src/setupTests.js"],
+		exclude: ["e2e/**", "node_modules/**"],
+	},
 });
