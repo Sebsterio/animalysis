@@ -1,5 +1,5 @@
-import React, { useState, useEffect, Suspense } from "react";
-import { Switch, Route, useLocation } from "react-router-dom";
+import { useState, useEffect, Suspense } from "react";
+import { Switch, Route } from "react-router-dom";
 
 import { Spinner } from "components";
 import { Navbar, ErrorAlert } from "./components";

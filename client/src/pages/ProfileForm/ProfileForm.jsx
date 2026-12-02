@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Page, Nav, Form, isFormFilled } from "components";
 import { formFields } from "./ProfileForm-formData";
 

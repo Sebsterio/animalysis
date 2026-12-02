@@ -1,10 +1,9 @@
-import React from "react";
 import { withError } from "HOC";
 import Grid from "@material-ui/core/Grid";
 import TextField from "@material-ui/core/TextField";
 
 export const PasswordInput = withError(
-	({ label, isNew, error, passwordError, errorMessage }) => {
+	({ label, isNew, passwordError, errorMessage }) => {
 		const isError = !isNew && passwordError;
 		return (
 			<Grid item xs={12}>

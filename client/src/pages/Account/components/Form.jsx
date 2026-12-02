@@ -1,4 +1,3 @@
-import React from "react";
 import { withError } from "HOC";
 import { Button, Typography } from "@material-ui/core";
 import { Stack } from "components";

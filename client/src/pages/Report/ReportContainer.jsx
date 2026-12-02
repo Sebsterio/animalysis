@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 import { getReportById, getPetById } from "redux/pets/pets-selectors";
 import { resendReport } from "redux/pets/pets-operations";
@@ -17,7 +16,7 @@ const mapStateToProps = (state) => ({
 	userHasPhone: getHasPhone(state),
 });
 
-const mapDispatchToProps = (dispatch, props) => ({
+const mapDispatchToProps = (dispatch) => ({
 	resendReport: (data) => dispatch(resendReport(data)),
 });
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { Page } from "components";
 import Typography from "@material-ui/core/Typography";
 

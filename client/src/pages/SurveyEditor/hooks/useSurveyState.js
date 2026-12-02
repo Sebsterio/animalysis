@@ -233,7 +233,7 @@ export const useSurveyState = (initialData) => {
 	const deleteSectionFromAllAnswerTargets = (sectionToRemove) => {
 		Object.entries(getSections()).forEach(([sectionName, { questions }]) => {
 			questions.forEach(({ id: questionId, answers }) => {
-				if (!!answers) answers.forEach((answer) => {
+				if (answers) answers.forEach((answer) => {
 					const { id: answerId, followUp } = answer;
 					if (!followUp || !followUp.target) return;
 					if (followUp.target.includes(sectionToRemove)) {

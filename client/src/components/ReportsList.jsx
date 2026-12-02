@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { useTheme } from "@material-ui/core/styles";
 import useMediaQuery from "@material-ui/core/useMediaQuery";
@@ -71,6 +71,7 @@ export const ReportsList = ({
 				children={renderedReports.map(
 					({ id, dateCreated, title, alert, name, sent /* ownerName */ }) => (
 						<Button
+							key={id}
 							className={c.report}
 							color={sent ? "default" : "secondary"}
 							onClick={() => openReport(id)}

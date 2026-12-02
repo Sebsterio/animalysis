@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getFormData, getIsRegistered } from "redux/clinic/clinic-selectors";

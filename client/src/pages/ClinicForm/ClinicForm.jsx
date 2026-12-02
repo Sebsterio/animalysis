@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Page, Nav, Form, isFormFilled, LinkBlock } from "components";
 import { ClinicDetails } from "./components";
 import { formFields } from "./ClinicForm-formData";

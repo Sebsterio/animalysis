@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import {
@@ -25,6 +24,6 @@ const mapDispatchToProps = (dispatch) => ({
 });
 
 const QuestionContainer = (props) =>
-	!!props.question ? <Question {...props} /> : null;
+	props.question ? <Question {...props} /> : null;
 
 export default connect(mapStateToProps, mapDispatchToProps)(QuestionContainer);

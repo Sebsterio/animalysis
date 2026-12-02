@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getIsAlertModalActive } from "redux/survey/survey-selectors";

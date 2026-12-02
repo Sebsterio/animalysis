@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 import { setSurveyData } from "redux/survey-data/survey-data-actions";
 import { publishSurvey } from "redux/survey-data/survey-data-operations";

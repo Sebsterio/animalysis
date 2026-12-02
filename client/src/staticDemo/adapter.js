@@ -14,7 +14,7 @@ const save = (db) => {
 	try {
 		localStorage.setItem(DB_KEY, JSON.stringify(db));
 		memoryDb = null;
-	} catch (err) {
+	} catch {
 		memoryDb = db;
 	}
 };
@@ -24,7 +24,7 @@ const load = () => {
 	let db = memoryDb;
 	try {
 		db = db || JSON.parse(localStorage.getItem(DB_KEY));
-	} catch (err) {
+	} catch {
 		db = null;
 	}
 	if (

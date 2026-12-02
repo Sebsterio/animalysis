@@ -1,4 +1,3 @@
-import React from "react";
 
 import { makeStyles } from "@material-ui/core/styles";
 import TableBody from "@material-ui/core/TableBody";
@@ -9,7 +8,7 @@ import Checkbox from "@material-ui/core/Checkbox";
 import { getComparator, stableSort, getNewSelected } from "./Body-utils";
 import { columns } from "../../VetReports-constants";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
 	row: { cursor: "pointer" },
 	cell: { whiteSpace: "nowrap" },
 	cellUnseen: {

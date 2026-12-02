@@ -1,4 +1,3 @@
-import React from "react";
 import { lighten, makeStyles } from "@material-ui/core/styles";
 import TablePagination from "@material-ui/core/TablePagination";
 import Toolbar from "@material-ui/core/Toolbar";

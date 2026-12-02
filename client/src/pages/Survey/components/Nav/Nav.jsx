@@ -1,4 +1,3 @@
-import React from "react";
 import { Nav as NavComponent } from "components";
 
 export const Nav = ({
