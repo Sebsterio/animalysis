@@ -26,8 +26,12 @@ const getReason = () => {
 		if (!/^npm\s/.test(c)) continue;
 		if (dirIsServer || /--prefix[= ]["']?\S*server\b/.test(c))
 			return "Never run npm in /server.";
-		if (/^npm\s+(run\s+(client|client-build|build|start)|start)(\s|$)/.test(c))
+		if (/^npm\s+(run\s+(client|client-build|build|start|dev|preview)|start)(\s|$)/.test(c))
 			return "Use the client-check skill instead of raw npm output.";
+	}
+	for (const c of commands) {
+		if (/^(npx|pnpm\s+dlx|yarn\s+dlx)\s+vite(\s|$)/.test(c))
+			return "Use the client-check skill instead of raw vite output.";
 	}
 	return null;
 };

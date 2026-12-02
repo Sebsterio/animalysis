@@ -1,15 +1,16 @@
-import shortid from "shortid";
+import { customAlphabet } from "nanoid";
 import {
 	makeArrayWithPushedItems,
 	makeArrayWithRemovedItems,
 	makeArrayWithMovedItem,
 } from "utils/array";
 
-shortid.characters(
-	"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_"
+const generateId = customAlphabet(
+	"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_",
+	10
 );
 
-export const getNewId = () => shortid.generate();
+export const getNewId = () => generateId();
 
 export const getNewName = () => "_" + getNewId();
 

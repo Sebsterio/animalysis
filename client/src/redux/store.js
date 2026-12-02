@@ -8,7 +8,7 @@ import rootReducer from "./root-reducer";
 const initialState = {};
 
 const middlewares = [thunk];
-if (process.env.NODE_ENV === "development") middlewares.push(logger);
+if (import.meta.env.DEV) middlewares.push(logger);
 
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 

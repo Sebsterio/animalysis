@@ -1,6 +1,6 @@
 import { combineReducers } from "redux";
 import { persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+import storage from "redux-persist/es/storage";
 
 import userReducer from "redux/user/user-reducer";
 import profileReducer from "redux/profile/profile-reducer";

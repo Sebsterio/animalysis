@@ -1,4 +1,4 @@
-import shortid from "shortid";
+import { nanoid } from "nanoid";
 import {
 	getCurrentLocation,
 	getCurrentLocationHistoryIndex,
@@ -81,7 +81,7 @@ export const initOptionalSurvey = (history) => (dispatch, getState) => {
 // --------------------- Termination -------------------------
 
 export const endSurvey = (history) => (dispatch) => {
-	const reportId = shortid.generate();
+	const reportId = nanoid(10);
 	dispatch(generateReport({ reportId }));
 	dispatch($.clear());
 	history.replace(`/report/${reportId}`);
