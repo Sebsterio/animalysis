@@ -5,11 +5,9 @@ const shot = (page, name) =>
 		? page.screenshot({ path: `../docs/screenshots/${name}.png` })
 		: undefined;
 
-const db = (page, fn) =>
-	page.evaluate(
-		(src) => new Function("db", `return (${src})(db)`)(JSON.parse(localStorage.getItem("staticDemo:db"))),
-		fn.toString()
-	);
+// Reads the demo db from the page and applies fn in Node (no eval, so it works under the CSP)
+const db = async (page, fn) =>
+	fn(await page.evaluate(() => JSON.parse(localStorage.getItem("staticDemo:db"))));
 
 // Click the first enabled button or link starting with the text
 const click = (page, text) =>
