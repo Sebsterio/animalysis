@@ -19,5 +19,5 @@ const ProfileFormContainer = (props) => <ProfileForm {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(ProfileFormContainer);

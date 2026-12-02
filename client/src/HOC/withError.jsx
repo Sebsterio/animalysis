@@ -24,5 +24,5 @@ export const withError = (Component) =>
 		(dispatch) => ({
 			setError: (data) => dispatch(setError(data)),
 			clearError: (data) => dispatch(clearError(data)),
-		})
+		}),
 	)((props) => <Component {...props} />);

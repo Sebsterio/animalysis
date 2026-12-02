@@ -19,5 +19,5 @@ export const PasswordInput = withError(
 				/>
 			</Grid>
 		);
-	}
+	},
 );

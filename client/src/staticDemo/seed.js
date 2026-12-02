@@ -191,7 +191,9 @@ export const makeSeed = () => {
 			id: "report-2",
 			petId: "pet-2",
 			title: "Mild sneezing",
-			problemList: [{ print: "Sneezing", printNote: "Occasional, no discharge" }],
+			problemList: [
+				{ print: "Sneezing", printNote: "Occasional, no discharge" },
+			],
 			alert: 1,
 			dateCreated: daysAgo(3),
 			dateUpdated: daysAgo(3),
@@ -213,7 +215,10 @@ export const makeSeed = () => {
 			petId: "pet-1",
 			title: "Reduced appetite",
 			problemList: [
-				{ print: "Reduced appetite", printNote: "Eating about half the usual amount" },
+				{
+					print: "Reduced appetite",
+					printNote: "Eating about half the usual amount",
+				},
 			],
 			alert: 2,
 			dateCreated: daysAgo(10),
@@ -247,7 +252,9 @@ export const makeSeed = () => {
 			id: "report-7",
 			petId: "pet-5",
 			title: "Ear scratching",
-			problemList: [{ print: "Ear scratching", printNote: "Left ear, no odour" }],
+			problemList: [
+				{ print: "Ear scratching", printNote: "Left ear, no odour" },
+			],
 			alert: 1,
 			dateCreated: daysAgo(80),
 			dateUpdated: daysAgo(80),
@@ -381,7 +388,8 @@ export const makeSeed = () => {
 				},
 				{
 					id: "2",
-					label: "Has [name] had any bleeding lasting over 10 minutes recently?",
+					label:
+						"Has [name] had any bleeding lasting over 10 minutes recently?",
 					type: "select-one",
 					answers: [
 						{

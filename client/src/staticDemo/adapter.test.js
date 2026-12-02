@@ -10,7 +10,8 @@ const authed = (token) => ({ headers: { "x-auth-token": token } });
 const post = (url, body, token) =>
 	api.post(url, JSON.stringify(body), token ? authed(token) : undefined);
 
-const signIn = async (email) => (await post("/api/user/sign-in", { email })).data;
+const signIn = async (email) =>
+	(await post("/api/user/sign-in", { email })).data;
 
 beforeEach(() => {
 	localStorage.clear();
@@ -27,13 +28,17 @@ describe("static demo adapter", () => {
 	});
 
 	it("rejects unknown sign-in emails with 400", async () => {
-		await expect(post("/api/user/sign-in", { email: "nobody@x.com" })).rejects.toMatchObject({
+		await expect(
+			post("/api/user/sign-in", { email: "nobody@x.com" }),
+		).rejects.toMatchObject({
 			response: { status: 400 },
 		});
 	});
 
 	it("requires a token for private routes", async () => {
-		await expect(post("/api/user", {})).rejects.toMatchObject({ response: { status: 401 } });
+		await expect(post("/api/user", {})).rejects.toMatchObject({
+			response: { status: 401 },
+		});
 		await expect(post("/api/user", {}, "bad-token")).rejects.toMatchObject({
 			response: { status: 401 },
 		});
@@ -55,7 +60,9 @@ describe("static demo adapter", () => {
 	it("sync returns 201 when up to date, else 200 with data", async () => {
 		const { token, dateModified } = await signIn("pet-owner@animalysis.com");
 		expect((await post("/api/user", { dateModified }, token)).status).toBe(201);
-		expect((await post("/api/user", { dateModified: "old" }, token)).status).toBe(200);
+		expect(
+			(await post("/api/user", { dateModified: "old" }, token)).status,
+		).toBe(200);
 	});
 
 	it("returns only the owner's pets on pet sync", async () => {
@@ -68,7 +75,9 @@ describe("static demo adapter", () => {
 	it("persists writes in localStorage", async () => {
 		const { token } = await signIn("pet-owner@animalysis.com");
 		const { data } = await post("/api/pet/create", { name: "Newbie" }, token);
-		expect(readDb().pets.some((p) => p.id === data.id && p.name === "Newbie")).toBe(true);
+		expect(
+			readDb().pets.some((p) => p.id === data.id && p.name === "Newbie"),
+		).toBe(true);
 		await api.delete(`/api/pet/${data.id}`, authed(token));
 		expect(readDb().pets.some((p) => p.id === data.id)).toBe(false);
 	});
@@ -89,8 +98,12 @@ describe("static demo adapter", () => {
 		const owner = await signIn("pet-owner@animalysis.com");
 		const vet = await signIn("vet@animalysis.com");
 		const clinicId = vet.clinic.id;
-		expect((await post("/api/clinic", { clinicId }, vet.token)).data.id).toBe(clinicId);
-		await expect(post("/api/clinic", { clinicId }, owner.token)).rejects.toMatchObject({
+		expect((await post("/api/clinic", { clinicId }, vet.token)).data.id).toBe(
+			clinicId,
+		);
+		await expect(
+			post("/api/clinic", { clinicId }, owner.token),
+		).rejects.toMatchObject({
 			response: { status: 403 },
 		});
 	});
@@ -99,7 +112,10 @@ describe("static demo adapter", () => {
 		const { token } = await signIn("pet-owner@animalysis.com");
 		await post("/api/pet/create", { name: "Temp" }, token);
 		const db = readDb();
-		localStorage.setItem(DB_KEY, JSON.stringify({ ...db, version: SEED_VERSION - 1 }));
+		localStorage.setItem(
+			DB_KEY,
+			JSON.stringify({ ...db, version: SEED_VERSION - 1 }),
+		);
 		await signIn("pet-owner@animalysis.com");
 		const fresh = readDb();
 		expect(fresh.version).toBe(SEED_VERSION);

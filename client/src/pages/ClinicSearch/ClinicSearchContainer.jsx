@@ -25,5 +25,5 @@ const ClinicSearchContainer = (props) => <ClinicSearch {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(ClinicSearchContainer);

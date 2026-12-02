@@ -84,7 +84,7 @@ export const ReportsList = ({
 							{/* {showOwner && wideScreen && <span className={c.columnNarrow}>{ownerName}</span>} */}
 							<FiberManualRecordIcon style={getAlertStyle(alert)} />
 						</Button>
-					)
+					),
 				)}
 			/>
 			{overflowed && (

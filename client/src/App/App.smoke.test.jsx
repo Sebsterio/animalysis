@@ -14,7 +14,7 @@ const renderAt = (path) =>
 			<MemoryRouter initialEntries={[path]}>
 				<App />
 			</MemoryRouter>
-		</Provider>
+		</Provider>,
 	);
 
 afterEach(cleanup);
@@ -33,8 +33,12 @@ describe("App smoke tests", () => {
 	it("signs in as the demo pet owner and shows their home page", async () => {
 		renderAt("/demo");
 		await userEvent.click(await screen.findByText(/Pet Owner Demo/i));
-		expect(await screen.findByText(/Welcome, Alex/i, {}, { timeout: 5000 })).toBeInTheDocument();
-		await waitFor(() => expect(screen.getByText("Biscuit")).toBeInTheDocument());
+		expect(
+			await screen.findByText(/Welcome, Alex/i, {}, { timeout: 5000 }),
+		).toBeInTheDocument();
+		await waitFor(() =>
+			expect(screen.getByText("Biscuit")).toBeInTheDocument(),
+		);
 	});
 
 	it("stays signed in when the app is remounted at the root", async () => {
@@ -43,6 +47,8 @@ describe("App smoke tests", () => {
 		await screen.findByText(/Welcome, Alex/i, {}, { timeout: 5000 });
 		first.unmount();
 		renderAt("/");
-		expect(await screen.findByText(/Welcome, Alex/i, {}, { timeout: 5000 })).toBeInTheDocument();
+		expect(
+			await screen.findByText(/Welcome, Alex/i, {}, { timeout: 5000 }),
+		).toBeInTheDocument();
 	});
 });

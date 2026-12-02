@@ -15,7 +15,7 @@ const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 export const store = createStore(
 	rootReducer,
 	initialState,
-	composeEnhancers(applyMiddleware(...middlewares))
+	composeEnhancers(applyMiddleware(...middlewares)),
 );
 
 export const persistor = persistStore(store);

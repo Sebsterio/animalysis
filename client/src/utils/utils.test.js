@@ -34,13 +34,23 @@ describe("utils/array", () => {
 		expect(makeArrayWithRemovedItems([1, 2, 3], 2)).toEqual([1, 3]);
 		expect(makeArrayWithReplacedItem([1, 2, 3], 2, 9)).toEqual([1, 9, 3]);
 		expect(
-			makeArrayWithReplacedItem([1, 2, 3], (x) => x > 1, (x) => x * 10)
+			makeArrayWithReplacedItem(
+				[1, 2, 3],
+				(x) => x > 1,
+				(x) => x * 10,
+			),
 		).toEqual([1, 20, 30]);
-		expect(makeArrayWithModifiedItems([1, 2, 3], -1, (x) => x + 1)).toEqual([1, 2, 4]);
+		expect(makeArrayWithModifiedItems([1, 2, 3], -1, (x) => x + 1)).toEqual([
+			1, 2, 4,
+		]);
 	});
 
 	it("moves an item and finds the last index", () => {
-		expect(makeArrayWithMovedItem(["a", "b", "c"], "a", 2)).toEqual(["b", "c", "a"]);
+		expect(makeArrayWithMovedItem(["a", "b", "c"], "a", 2)).toEqual([
+			"b",
+			"c",
+			"a",
+		]);
 		expect(getLastIndexOf([1, 2, 1], (x) => x === 1)).toBe(2);
 		expect(getLastIndexOf([1], (x) => x === 5)).toBeUndefined();
 	});
@@ -75,12 +85,20 @@ describe("utils/date, sort, form", () => {
 
 	it("sorts newest report first", () => {
 		const list = [{ dateCreated: "2020-01-01" }, { dateCreated: "2022-01-01" }];
-		expect(list.sort(byDateCreated_descending)[0].dateCreated).toBe("2022-01-01");
+		expect(list.sort(byDateCreated_descending)[0].dateCreated).toBe(
+			"2022-01-01",
+		);
 	});
 
 	it("reads form inputs", () => {
 		const form = { a: { value: "x" }, b: { value: "" } };
-		expect(getInputDataFromForm(form, "a", "b", "c")).toEqual({ a: "x", b: "" });
-		expect(getTruthyInputDataFromForm(form, "a", "b")).toEqual({ a: "x", b: "" });
+		expect(getInputDataFromForm(form, "a", "b", "c")).toEqual({
+			a: "x",
+			b: "",
+		});
+		expect(getTruthyInputDataFromForm(form, "a", "b")).toEqual({
+			a: "x",
+			b: "",
+		});
 	});
 });

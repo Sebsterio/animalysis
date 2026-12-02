@@ -38,7 +38,7 @@ export const PetForm = ({
 	const { name } = match.params;
 	const matchedPet = name ? getPet(name) : null;
 	const [pet, setPet] = useState(
-		matchedPet ? { ...matchedPet } : { ...defaultPet }
+		matchedPet ? { ...matchedPet } : { ...defaultPet },
 	);
 
 	// Set up toggle-able section controls

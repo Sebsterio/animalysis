@@ -169,6 +169,6 @@ export const Division = ({
 	return editing === "config"
 		? configEditor
 		: editing === "fields"
-		? fieldsEditor
-		: viewer;
+			? fieldsEditor
+			: viewer;
 };

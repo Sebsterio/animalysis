@@ -14,7 +14,9 @@
 		"test:coverage": "vitest run --coverage",
 		"test:e2e": "playwright test",
 		"lint": "eslint .",
-		"lint:fix": "eslint . --fix"
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"dependencies": {
 		"@material-ui/core": "^4.12.4",

@@ -69,5 +69,5 @@ export const FileInput = withError(
 				</label>
 			</div>
 		);
-	}
+	},
 );

@@ -63,7 +63,7 @@ export const useSurveyState = (initialData) => {
 
 	const deleteSectionFromQueue = ({ queueName, sectionName }) => {
 		modifyQueueList(queueName, (list) =>
-			list.filter((item) => item !== sectionName)
+			list.filter((item) => item !== sectionName),
 		);
 	};
 
@@ -71,7 +71,7 @@ export const useSurveyState = (initialData) => {
 		const steps = getStepsFromDirection(direction);
 		const selector = (listItem) => listItem === sectionName;
 		modifyQueueList(queueName, (list) =>
-			makeArrayWithMovedItem(list, null, steps, selector)
+			makeArrayWithMovedItem(list, null, steps, selector),
 		);
 	};
 
@@ -159,7 +159,7 @@ export const useSurveyState = (initialData) => {
 	const deleteQuestion = ({ sectionName, questionId }) => {
 		const selector = (question) => question.id === questionId;
 		modifySectionQuestions(sectionName, (questions) =>
-			makeArrayWithRemovedItems(questions, null, selector)
+			makeArrayWithRemovedItems(questions, null, selector),
 		);
 	};
 
@@ -167,7 +167,7 @@ export const useSurveyState = (initialData) => {
 		const steps = getStepsFromDirection(direction);
 		const selector = (question) => question.id === questionId;
 		modifySectionQuestions(sectionName, (questions) =>
-			makeArrayWithMovedItem(questions, null, steps, selector)
+			makeArrayWithMovedItem(questions, null, steps, selector),
 		);
 	};
 
@@ -175,7 +175,7 @@ export const useSurveyState = (initialData) => {
 		const selector = (question) => question.id === questionId;
 		const modifier = typeof value === "function" ? value : () => value;
 		modifySectionQuestions(sectionName, (questions) =>
-			makeArrayWithReplacedItem(questions, selector, modifier)
+			makeArrayWithReplacedItem(questions, selector, modifier),
 		);
 	};
 
@@ -208,7 +208,7 @@ export const useSurveyState = (initialData) => {
 	const deleteAnswer = ({ sectionName, questionId, answerId }) => {
 		const selector = (answer) => answer.id === answerId;
 		modifyAnswers(sectionName, questionId, (answers) =>
-			makeArrayWithRemovedItems(answers, null, selector)
+			makeArrayWithRemovedItems(answers, null, selector),
 		);
 	};
 
@@ -216,7 +216,7 @@ export const useSurveyState = (initialData) => {
 		const steps = getStepsFromDirection(direction);
 		const selector = (answer) => answer.id === answerId;
 		modifyAnswers(sectionName, questionId, (answers) =>
-			makeArrayWithMovedItem(answers, null, steps, selector)
+			makeArrayWithMovedItem(answers, null, steps, selector),
 		);
 	};
 
@@ -224,7 +224,7 @@ export const useSurveyState = (initialData) => {
 		const selector = (answer) => answer.id === answerId;
 		const modifier = typeof value === "function" ? value : () => ({ ...value });
 		modifyAnswers(sectionName, questionId, (answers) =>
-			makeArrayWithReplacedItem(answers, selector, modifier)
+			makeArrayWithReplacedItem(answers, selector, modifier),
 		);
 	};
 

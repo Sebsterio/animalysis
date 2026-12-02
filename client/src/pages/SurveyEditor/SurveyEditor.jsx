@@ -1,4 +1,3 @@
-
 import Typography from "@material-ui/core/Typography";
 import Popover from "@material-ui/core/Popover";
 import Backdrop from "@material-ui/core/Backdrop";
@@ -36,10 +35,8 @@ export const SurveyEditor = ({
 
 	// ------------------------ Popover -------------------------
 
-	const [
-		{ isOpen, anchorEl, infoText },
-		{ showPopover, hidePopover },
-	] = usePopover();
+	const [{ isOpen, anchorEl, infoText }, { showPopover, hidePopover }] =
+		usePopover();
 
 	// ---------------------- Survey state ----------------------
 

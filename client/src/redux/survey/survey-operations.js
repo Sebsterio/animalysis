@@ -27,31 +27,32 @@ import { arrayify } from "utils/array";
 
 // --------------------- Initialization -------------------------
 
-export const startRoutineCheck = ({ pet, history }) => (dispatch, getState) => {
-	const data = {
-		...getPersonalizedSurveyData(getState, pet),
-		petId: pet.id,
-		alert: 0,
-		title: "Routine Health Check",
+export const startRoutineCheck =
+	({ pet, history }) =>
+	(dispatch, getState) => {
+		const data = {
+			...getPersonalizedSurveyData(getState, pet),
+			petId: pet.id,
+			alert: 0,
+			title: "Routine Health Check",
+		};
+		dispatch(initSurvey(data, history));
 	};
-	dispatch(initSurvey(data, history));
-};
 
 // Add primer section to mainQueue and set alert to green
-export const startProblemReport = ({ pet, history }) => (
-	dispatch,
-	getState
-) => {
-	const data = {
-		...getPersonalizedSurveyData(getState, pet),
-		petId: pet.id,
-		alert: 1,
-		title: "New Problem",
+export const startProblemReport =
+	({ pet, history }) =>
+	(dispatch, getState) => {
+		const data = {
+			...getPersonalizedSurveyData(getState, pet),
+			petId: pet.id,
+			alert: 1,
+			title: "New Problem",
+		};
+		const { primerQueue, mainQueue } = data;
+		data.mainQueue = [...primerQueue, ...mainQueue];
+		dispatch(initSurvey(data, history));
 	};
-	const { primerQueue, mainQueue } = data;
-	data.mainQueue = [...primerQueue, ...mainQueue];
-	dispatch(initSurvey(data, history));
-};
 
 // Initialize survey store & set first question
 const initSurvey = (data, history) => (dispatch, getState) => {
@@ -87,19 +88,21 @@ export const endSurvey = (history) => (dispatch) => {
 	history.replace(`/report/${reportId}`);
 };
 
-const generateReport = ({ reportId }) => (dispatch, getState) => {
-	const state = getState();
-	dispatch(
-		addReportToPet({
-			id: reportId,
-			petId: getPetId(state),
-			dateCreated: new Date(),
-			title: getTitle(state),
-			alert: getMaxAlertFromHistory(state),
-			problemList: getProblemListFromHistory(state),
-		})
-	);
-};
+const generateReport =
+	({ reportId }) =>
+	(dispatch, getState) => {
+		const state = getState();
+		dispatch(
+			addReportToPet({
+				id: reportId,
+				petId: getPetId(state),
+				dateCreated: new Date(),
+				title: getTitle(state),
+				alert: getMaxAlertFromHistory(state),
+				problemList: getProblemListFromHistory(state),
+			}),
+		);
+	};
 
 export const endPreview = () => (dispatch) => {
 	dispatch(deletePet({ id: "demo-pet" }));
@@ -216,14 +219,16 @@ const addFollowUpToQueue = ({ followUp, answerIndex }) => (dispatch, getState) =
 
 // Remove locations addedBy questions at given historyIndex
 // Re-add sectionNames to optionalQueue if present in initialOptionalQueue
-const removeFollowUpsFromQueue = ({ followUp }) => (dispatch, getState) => {
-	const historyIndex = getCurrentLocationHistoryIndex(getState());
-	const initialOptionalQueue = getInitialOptionalQueue(getState());
-	const { target } = followUp;
+const removeFollowUpsFromQueue =
+	({ followUp }) =>
+	(dispatch, getState) => {
+		const historyIndex = getCurrentLocationHistoryIndex(getState());
+		const initialOptionalQueue = getInitialOptionalQueue(getState());
+		const { target } = followUp;
 
-	dispatch($.removeLocationsFromQueue({ historyIndex }));
-	arrayify(target).forEach((target) => {
-		if (initialOptionalQueue.includes(target))
-			dispatch($.addToOptionalQueue(target));
-	});
-};
+		dispatch($.removeLocationsFromQueue({ historyIndex }));
+		arrayify(target).forEach((target) => {
+			if (initialOptionalQueue.includes(target))
+				dispatch($.addToOptionalQueue(target));
+		});
+	};

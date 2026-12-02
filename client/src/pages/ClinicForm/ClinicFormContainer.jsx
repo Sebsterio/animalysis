@@ -21,5 +21,5 @@ const ClinicFormContainer = (props) => <ClinicForm {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(ClinicFormContainer);

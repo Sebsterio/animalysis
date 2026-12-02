@@ -32,5 +32,5 @@ const VetDashboardContainer = (props) => <VetDashboard {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(VetDashboardContainer);

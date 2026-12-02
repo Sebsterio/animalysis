@@ -45,5 +45,5 @@ const VetClinicFormContainer = (props) => <VetClinicForm {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(withError(VetClinicFormContainer));

@@ -124,12 +124,12 @@ const Report = ({
 									dateSeen
 										? "Recieved by clinic"
 										: sent
-										? "Report sent"
-										: sending
-										? "Sending..."
-										: isDemo
-										? "Posting reports is disabled in demo"
-										: "Report not sent!"
+											? "Report sent"
+											: sending
+												? "Sending..."
+												: isDemo
+													? "Posting reports is disabled in demo"
+													: "Report not sent!"
 								}
 								color={sent || sending ? "textSecondary" : "secondary"}
 							/>

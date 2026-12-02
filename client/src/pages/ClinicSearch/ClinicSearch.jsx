@@ -57,7 +57,7 @@ export const ClinicSearch = ({
 	// Add to results
 	const loadMore = async (e) =>
 		fetch(e, { query, skip: results.length }, (res) =>
-			setResults([...results, ...res])
+			setResults([...results, ...res]),
 		);
 
 	const handleSnippetClick = async (data) => {
@@ -81,9 +81,9 @@ export const ClinicSearch = ({
 			? "My organisation"
 			: "Register an organisation"
 		: // If not vet
-		hasClinic
-		? "My clinic"
-		: "Custom clinic";
+			hasClinic
+			? "My clinic"
+			: "Custom clinic";
 
 	return (
 		<Page

@@ -12,7 +12,10 @@ describe("error reducer", () => {
 	it("starts empty, stores and clears errors", () => {
 		const initial = errorReducer(undefined, { type: "@@init" });
 		expect(initial).toEqual({ msg: "", target: "" });
-		const state = errorReducer(initial, setError({ msg: "Oops", target: "form" }));
+		const state = errorReducer(
+			initial,
+			setError({ msg: "Oops", target: "form" }),
+		);
 		expect(state).toEqual({ msg: "Oops", target: "form" });
 		expect(errorReducer(state, clearError())).toEqual(initial);
 	});
@@ -35,15 +38,30 @@ describe("user reducer", () => {
 	const initial = userReducer(undefined, { type: "@@init" });
 
 	it("has a signed-out initial state", () => {
-		expect(initial).toMatchObject({ token: "", email: "", demo: false, isLoading: false });
+		expect(initial).toMatchObject({
+			token: "",
+			email: "",
+			demo: false,
+			isLoading: false,
+		});
 	});
 
 	it("sign-in success keeps only known fields", () => {
 		const state = userReducer(
 			userReducer(initial, user.fetchStart()),
-			user.fetchSuccess({ email: "a@b.c", token: "t", type: "vet", extra: "x" })
+			user.fetchSuccess({
+				email: "a@b.c",
+				token: "t",
+				type: "vet",
+				extra: "x",
+			}),
 		);
-		expect(state).toMatchObject({ email: "a@b.c", token: "t", type: "vet", isLoading: false });
+		expect(state).toMatchObject({
+			email: "a@b.c",
+			token: "t",
+			type: "vet",
+			isLoading: false,
+		});
 		expect(state.extra).toBeUndefined();
 	});
 
@@ -69,7 +87,10 @@ describe("pets reducer", () => {
 		let state = petsReducer(initial, pets.setList(list));
 		state = petsReducer(state, pets.addPet({ id: "3", name: "C" }));
 		expect(state.list.map((p) => p.id)).toEqual(["3", "1", "2"]);
-		state = petsReducer(state, pets.modifyPet({ id: "1", formData: { name: "Z" } }));
+		state = petsReducer(
+			state,
+			pets.modifyPet({ id: "1", formData: { name: "Z" } }),
+		);
 		expect(state.list.find((p) => p.id === "1").name).toBe("Z");
 		state = petsReducer(state, pets.deletePet({ id: "3" }));
 		expect(state.list.map((p) => p.id)).toEqual(["1", "2"]);

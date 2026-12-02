@@ -35,5 +35,5 @@ const VetReportsContainer = (props) => <VetReports {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(VetReportsContainer);

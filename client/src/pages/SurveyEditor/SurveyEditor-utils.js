@@ -7,7 +7,7 @@ import {
 
 const generateId = customAlphabet(
 	"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_",
-	10
+	10,
 );
 
 export const getNewId = () => generateId();
@@ -42,10 +42,10 @@ export const makeModifiedAfter = (e, currentAfter) => {
 			? ["none"]
 			: value.filter((v) => v !== "none")
 		: value.includes("all")
-		? !currentAfter.includes("all")
-			? ["all"]
-			: value.filter((v) => v !== "all")
-		: value;
+			? !currentAfter.includes("all")
+				? ["all"]
+				: value.filter((v) => v !== "all")
+			: value;
 };
 
 // "target" input event value modifier
@@ -55,14 +55,14 @@ export const makeModifiedTarget = (e, currentTarget) => {
 	return action === "add"
 		? makeArrayWithPushedItems(currentTarget, sectionName)
 		: action === "delete"
-		? makeArrayWithRemovedItems(currentTarget, sectionName)
-		: action === "move"
-		? makeArrayWithMovedItem(
-				currentTarget,
-				sectionName,
-				getStepsFromDirection(direction)
-		  )
-		: currentTarget;
+			? makeArrayWithRemovedItems(currentTarget, sectionName)
+			: action === "move"
+				? makeArrayWithMovedItem(
+						currentTarget,
+						sectionName,
+						getStepsFromDirection(direction),
+					)
+				: currentTarget;
 };
 
 // prettier-ignore

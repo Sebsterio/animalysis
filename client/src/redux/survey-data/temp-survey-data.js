@@ -26,8 +26,7 @@ export const surveyData = {
 					answers: [
 						{
 							id: "1",
-							text:
-								"Nose (schedule follo-up Nose Exam at the end of the queue)",
+							text: "Nose (schedule follo-up Nose Exam at the end of the queue)",
 							followUp: {
 								target: ["nose_exam"],
 								after: ["all"],
@@ -63,8 +62,7 @@ export const surveyData = {
 					answers: [
 						{
 							id: "1",
-							text:
-								"Schedule follow-up 'behaviour' after 'bleeding' and 'activity'",
+							text: "Schedule follow-up 'behaviour' after 'bleeding' and 'activity'",
 							followUp: {
 								target: ["behaviour_exam"],
 								after: ["bleeding", "activity"],

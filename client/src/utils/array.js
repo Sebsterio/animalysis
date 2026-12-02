@@ -55,14 +55,14 @@ export const makeArrayWithShiftedItem = (arr = []) => {
 export const makeArrayWithRemovedItems = (
 	array = [],
 	item,
-	selector = (curItem) => curItem === item
+	selector = (curItem) => curItem === item,
 ) => array.filter((curItem) => !selector(curItem));
 
 // REPLACE item
 export const makeArrayWithReplacedItem = (
 	arr = [],
 	oldItem, // item or selector function
-	newItem // item or modifier function
+	newItem, // item or modifier function
 ) => {
 	const selector =
 		typeof oldItem === "function" ? oldItem : (item) => item === oldItem;
@@ -75,7 +75,7 @@ export const makeArrayWithModifiedItems = (
 	arr = [],
 	index,
 	modifier,
-	selector = (_item, i) => i === index
+	selector = (_item, i) => i === index,
 ) => {
 	if (index < 0) index = arr.length + index;
 	return arr.map((item, i) => (selector(item, i) ? modifier(item) : item));
@@ -86,7 +86,7 @@ export const makeArrayWithMovedItem = (
 	array = [],
 	item,
 	steps,
-	selector = (curItem) => curItem === item
+	selector = (curItem) => curItem === item,
 ) => {
 	const index = array.findIndex(selector);
 	const newIndex = index + steps;

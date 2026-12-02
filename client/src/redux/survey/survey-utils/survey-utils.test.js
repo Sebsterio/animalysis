@@ -58,7 +58,10 @@ describe("getPersonalizedSurveyData", () => {
 	});
 
 	it("keeps matching conditional sections", () => {
-		const data = getPersonalizedSurveyData(getState, { ...pet, species: "feline" });
+		const data = getPersonalizedSurveyData(getState, {
+			...pet,
+			species: "feline",
+		});
 		expect(data.sections.cat).toBeDefined();
 	});
 });

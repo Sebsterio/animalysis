@@ -138,7 +138,7 @@ export const getUnpackedQueue = (state, queue) => {
 const packQueue = (queue) =>
 	queue.reduce(
 		(acc, location) => makeArrayWithAddedUniqueItems(acc, location.sectionName),
-		[]
+		[],
 	);
 
 export const getPackedHistory = (state) => packQueue(getHistory(state));
@@ -179,7 +179,7 @@ export const getIsLastQuestionInSection = (state) => {
 export const getAnswerData = (question, answer) => {
 	if (typeof answer === "string") return answer;
 	const answers = arrayify(answer).map(
-		(answerIndex) => question.answers[answerIndex]
+		(answerIndex) => question.answers[answerIndex],
 	);
 	if (answers.length === 0) return null;
 	if (answers.length === 1) return answers[0];

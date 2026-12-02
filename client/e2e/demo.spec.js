@@ -7,7 +7,11 @@ const shot = (page, name) =>
 
 // Reads the demo db from the page and applies fn in Node (no eval, so it works under the CSP)
 const db = async (page, fn) =>
-	fn(await page.evaluate(() => JSON.parse(localStorage.getItem("staticDemo:db"))));
+	fn(
+		await page.evaluate(() =>
+			JSON.parse(localStorage.getItem("staticDemo:db")),
+		),
+	);
 
 // Click the first enabled button or link starting with the text
 const click = (page, text) =>
@@ -28,7 +32,11 @@ const signIn = async (page, button) => {
 };
 
 const sees = (page, ...texts) =>
-	Promise.all(texts.map((t) => expect(page.locator("body")).toContainText(t, { ignoreCase: true })));
+	Promise.all(
+		texts.map((t) =>
+			expect(page.locator("body")).toContainText(t, { ignoreCase: true }),
+		),
+	);
 
 test("static demo end to end", async ({ page }) => {
 	const errors = [];
@@ -38,7 +46,8 @@ test("static demo end to end", async ({ page }) => {
 		if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
 	});
 	page.on("request", (req) => {
-		if (new URL(req.url()).pathname.startsWith("/api")) apiCalls.push(req.url());
+		if (new URL(req.url()).pathname.startsWith("/api"))
+			apiCalls.push(req.url());
 	});
 
 	await test.step("root shows demo", async () => {
@@ -69,13 +78,30 @@ test("static demo end to end", async ({ page }) => {
 		await go(page, "/pet/Biscuit");
 		await sees(page, "Reduced appetite");
 		await click(page, "Report a problem");
-		await page.locator("main textarea:not([aria-hidden]), main input").first().fill("Low energy since yesterday");
+		await page
+			.locator("main textarea:not([aria-hidden]), main input")
+			.first()
+			.fill("Low energy since yesterday");
 		let n = 0;
-		for (const answer of ["Next", "Other", "Next", "Eating as usual", "Less active", "No", "No", "Submit report"]) {
+		for (const answer of [
+			"Next",
+			"Other",
+			"Next",
+			"Eating as usual",
+			"Less active",
+			"No",
+			"No",
+			"Submit report",
+		]) {
 			if (++n === 5) await shot(page, "survey");
 			await click(page, answer);
 		}
-		await sees(page, "Low energy since yesterday", "Mild lethargy", "Report sent");
+		await sees(
+			page,
+			"Low energy since yesterday",
+			"Mild lethargy",
+			"Report sent",
+		);
 		await shot(page, "report");
 	});
 
@@ -95,7 +121,13 @@ test("static demo end to end", async ({ page }) => {
 			.click();
 		await sees(page, "Low energy since yesterday", "View pet");
 		await expect
-			.poll(() => db(page, (d) => d.reports.some((r) => r.title === "Low energy since yesterday" && r.dateSeen)))
+			.poll(() =>
+				db(page, (d) =>
+					d.reports.some(
+						(r) => r.title === "Low energy since yesterday" && r.dateSeen,
+					),
+				),
+			)
 			.toBe(true);
 	});
 
@@ -116,7 +148,11 @@ test("static demo end to end", async ({ page }) => {
 		await click(page, "Reset demo data");
 		await expect
 			.poll(() =>
-				db(page, (d) => d.users[0].profile.surname === "Morgan" && d.reports.length === 8)
+				db(
+					page,
+					(d) =>
+						d.users[0].profile.surname === "Morgan" && d.reports.length === 8,
+				),
 			)
 			.toBe(true);
 	});

@@ -21,5 +21,5 @@ const AlertModalContainer = (props) => <AlertModal {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(AlertModalContainer);

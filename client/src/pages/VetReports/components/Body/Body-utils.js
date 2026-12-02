@@ -31,7 +31,7 @@ export const getNewSelected = (id, selected, selectedIndex) => {
 	} else if (selectedIndex > 0) {
 		newSelected = newSelected.concat(
 			selected.slice(0, selectedIndex),
-			selected.slice(selectedIndex + 1)
+			selected.slice(selectedIndex + 1),
 		);
 	}
 	return newSelected;

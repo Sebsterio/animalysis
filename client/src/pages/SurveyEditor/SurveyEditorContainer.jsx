@@ -23,5 +23,5 @@ const SurveyEditorContainer = (props) => <SurveyEditor {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(SurveyEditorContainer);

@@ -81,7 +81,7 @@ const getUserPets = (db, user) =>
 	db.pets.filter((pet) =>
 		isVet(user)
 			? !!user.clinicId && pet.clinicId === user.clinicId
-			: pet.userId === user.id
+			: pet.userId === user.id,
 	);
 
 // ------------------------- Endpoints ---------------------------
@@ -103,8 +103,8 @@ const publicRoutes = {
 		const { query = "", skip = 0 } = body;
 		const matches = db.clinics.filter((clinic) =>
 			["name", "email", "address", "phone"].some((key) =>
-				String(clinic[key]).toLowerCase().includes(query.toLowerCase())
-			)
+				String(clinic[key]).toLowerCase().includes(query.toLowerCase()),
+			),
 		);
 		return ok(matches.slice(skip).map(getBasicClinic));
 	},
@@ -189,7 +189,9 @@ const privateRoutes = {
 	// New reports only: local ones are current, as all changes pass through db
 	"POST /report/sync-all": ({ db, body }) => {
 		const diffs = db.reports
-			.filter(({ id, petId }) => petId === body.petId && !byId(body.reports, id))
+			.filter(
+				({ id, petId }) => petId === body.petId && !byId(body.reports, id),
+			)
 			.map((data) => ({ isNew: true, data }));
 		return diffs.length ? ok({ diffs }) : upToDate();
 	},

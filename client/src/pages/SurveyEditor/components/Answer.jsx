@@ -78,7 +78,7 @@ export const Answer = ({
 		target.includes(section.name);
 
 	const areAllOptionalSectionsAddedAsFollowUps = optionalSections.every(
-		(section) => target.includes(section.name)
+		(section) => target.includes(section.name),
 	);
 
 	const isFollowUpInOptionalQueue = (sectionName) =>
@@ -413,7 +413,7 @@ export const Answer = ({
 								{optionalSections
 									// Prevent linking the same section twice
 									.filter(
-										(section) => !isOptionalSectionAddedAsFollowUp(section)
+										(section) => !isOptionalSectionAddedAsFollowUp(section),
 									)
 									.map(({ name, title }) => (
 										<MenuItem value={name} key={name} children={title} />

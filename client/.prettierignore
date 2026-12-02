@@ -1,0 +1,8 @@
+build
+coverage
+test-results
+playwright-report
+package-lock.json
+src/redux/survey/survey-utils/getPersonalizedString.js
+src/redux/survey/survey-utils/getPersonalizedSurveyData.js
+src/redux/survey-data/survey-data-INITIAL_STATE.js

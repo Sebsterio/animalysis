@@ -87,7 +87,7 @@ export const VetClinicForm = ({
 
 	const handleLeaveClinic = () => {
 		const confirmed = window.confirm(
-			"Are you sure you want to leave the organisation?"
+			"Are you sure you want to leave the organisation?",
 		);
 		if (!confirmed) return;
 		leaveClinic();

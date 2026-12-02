@@ -19,5 +19,5 @@ export const EmailInput = withError(
 				/>
 			</Grid>
 		);
-	}
+	},
 );
