@@ -27,7 +27,13 @@ const load = () => {
 	} catch (err) {
 		db = null;
 	}
-	if (db && db.version === SEED_VERSION) return db;
+	if (
+		db &&
+		typeof db === "object" &&
+		db.version === SEED_VERSION &&
+		Array.isArray(db.users)
+	)
+		return db;
 	const newDb = { version: SEED_VERSION, ...makeSeed() };
 	save(newDb);
 	return newDb;

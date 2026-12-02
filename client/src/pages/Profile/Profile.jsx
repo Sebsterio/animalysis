@@ -89,7 +89,6 @@ export const Profile = ({ match, history, fetchClient, getPets }) => {
 						children="Send an email"
 						component="a"
 						href={"mailto:" + email}
-						target="_blank"
 						disabled={!email}
 						fullWidth
 						color="primary"

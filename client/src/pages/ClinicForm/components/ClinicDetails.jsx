@@ -97,7 +97,6 @@ export const ClinicDetails = ({
 				children="Send an email"
 				component="a"
 				href={"mailto:" + email}
-				target="_blank"
 				disabled={!email}
 				fullWidth
 				variant="outlined"
