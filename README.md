@@ -104,6 +104,10 @@ From the root, `npm run client-test` runs the unit tests.
 - `server/modules/email.js` contains placeholder credentials for a disposable Gmail account. I used it while prototyping in 2020. That account has since been deleted, so the credentials don't give access to anything. The file is kept, with a comment explaining this, as part of the archived server.
 - The live demo has no backend and sends no user data anywhere. Everything is kept in the visitor's own browser.
 
+## History
+
+Built and delivered to the client in 2020, and used in production until it was discontinued in 2022. This portfolio version is a clone of the original repository, modernised in 2026 with agentic development, for presentation only.
+
 ## Credits and licence
 
 Commissioned by Will Cadell, who holds the copyright. Designed and developed solely by Sebastian Rosloniec.
