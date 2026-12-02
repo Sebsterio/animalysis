@@ -12,9 +12,7 @@
 		"client-build": "npm run build --prefix client",
 		"start": "node server.js",
 		"server": "nodemon server.js",
-		"dev": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\"",
-		"deploy": "git push origin && git push heroku master",
-		"heroku-postbuild": "cd client && npm install && npm install --only=dev --no-shrinkwrap && npm run build"
+		"dev": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\""
 	},
 	"dependencies": {
 		"bcryptjs": "^2.4.3",
@@ -34,14 +32,14 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Sebsterio/vet-connect.git"
+		"url": "git+https://github.com/Sebsterio/animalysis.git"
 	},
 	"engines": {
 		"node": "14.x",
 		"npm": "6.x"
 	},
 	"bugs": {
-		"url": "https://github.com/Sebsterio/vet-connect/issues"
+		"url": "https://github.com/Sebsterio/animalysis/issues"
 	},
-	"homepage": "https://animalysis.com"
+	"homepage": "https://animalysis.netlify.app"
 }
