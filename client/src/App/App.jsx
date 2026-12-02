@@ -3,7 +3,10 @@ import { Switch, Route } from "react-router-dom";
 
 import { Spinner } from "components";
 import { Navbar, ErrorAlert } from "./components";
-import { Account, Demo, NotFound } from "pages";
+// Direct imports: the "pages" barrel would pull every lazy-loaded page into the main chunk
+import { Account } from "pages/Account";
+import { Demo } from "pages/Demo";
+import { NotFound } from "pages/NotFound";
 import { clientRoutes, vetRoutes, suRoutes } from "routes";
 import { IS_STATIC_DEMO } from "staticDemo";
 import { useStyles } from "./App-styles";
