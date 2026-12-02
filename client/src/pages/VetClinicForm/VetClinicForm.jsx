@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 
 import Typography from "@material-ui/core/Typography";
@@ -87,7 +87,7 @@ export const VetClinicForm = ({
 
 	const handleLeaveClinic = () => {
 		const confirmed = window.confirm(
-			"Are you sure you want to leave the organisation?"
+			"Are you sure you want to leave the organisation?",
 		);
 		if (!confirmed) return;
 		leaveClinic();

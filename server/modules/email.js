@@ -1,20 +1,21 @@
-const nodemailer = require("nodemailer");
+const nodemailer = require('nodemailer');
 
-const ERROR_EMAIL_ADDRESS = "sebastian.rosloniec@gmail.com";
+const ERROR_EMAIL_ADDRESS = 'sebastian.rosloniec@gmail.com';
 
 const transporter = nodemailer.createTransport({
-	service: "gmail",
+	service: 'gmail',
 	auth: {
-		user: "animalysis.reports@gmail.com",
-		pass: "nppnokdwwmyaqvjc",
+		// NOTE: Dev-only stub credentials for a throwaway Gmail account used while prototyping (2020). The account no longer exists, so this grants no access.
+		user: 'animalysis.reports@gmail.com',
+		pass: 'nppnokdwwmyaqvjc',
 	},
 });
 
 const sendErrorEmailToDev = ({ error, msg }) =>
 	transporter.sendMail({
-		from: "animalysis.reports@gmail.com",
+		from: 'animalysis.reports@gmail.com',
 		to: ERROR_EMAIL_ADDRESS,
-		subject: "Animalysis error",
+		subject: 'Animalysis error',
 		text: `${msg} \n${error} \n${JSON.stringify(error)}`,
 	});
 

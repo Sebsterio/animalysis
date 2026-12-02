@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getName, getIsLoading } from "redux/profile/profile-selectors";
@@ -33,5 +32,5 @@ const VetDashboardContainer = (props) => <VetDashboard {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(VetDashboardContainer);

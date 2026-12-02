@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getFormData } from "redux/profile/profile-selectors";
@@ -20,5 +19,5 @@ const ProfileFormContainer = (props) => <ProfileForm {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(ProfileFormContainer);

@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 import { withError } from "HOC";
 
@@ -46,5 +45,5 @@ const VetClinicFormContainer = (props) => <VetClinicForm {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(withError(VetClinicFormContainer));

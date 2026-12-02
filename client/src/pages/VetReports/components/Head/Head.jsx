@@ -1,4 +1,3 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 
 import TableCell from "@material-ui/core/TableCell";
@@ -9,7 +8,7 @@ import Checkbox from "@material-ui/core/Checkbox";
 
 import { columns } from "../../VetReports-constants";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
 	headCell: {
 		whiteSpace: "nowrap",
 		paddingRight: 0, // Counter text displacement caused by sort-arrow-icon

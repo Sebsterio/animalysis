@@ -1,4 +1,4 @@
 /node_modules
 /media_dump
-package-lock.json
+/package-lock.json
 .env

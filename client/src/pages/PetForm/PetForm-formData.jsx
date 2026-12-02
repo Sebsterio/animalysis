@@ -1,4 +1,3 @@
-import React from "react";
 import PhotoCamera from "@material-ui/icons/PhotoCamera";
 import { getCurrentYear } from "utils/date";
 

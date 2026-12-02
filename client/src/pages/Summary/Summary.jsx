@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, Button } from "@material-ui/core";
 import { Page, Nav, Alert } from "components";
 import { summaryData } from "./Summary-data";

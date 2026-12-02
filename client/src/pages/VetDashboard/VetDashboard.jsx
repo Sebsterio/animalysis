@@ -1,4 +1,3 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { Typography, Button } from "@material-ui/core";
 import { Page, Stack, ReportsList, Spinner } from "components";
@@ -7,7 +6,7 @@ import { Page, Stack, ReportsList, Spinner } from "components";
 import { makeSortedArray } from "utils/array";
 import { byDateCreated_descending } from "utils/sort";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
 	spinnerContainer: {
 		position: "relative",
 		height: "30vh",

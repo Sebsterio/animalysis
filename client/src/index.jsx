@@ -6,8 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import CssBaseline from "@material-ui/core/CssBaseline";
 
 import { store, persistor } from "redux/store";
-import { IS_STATIC_DEMO } from "staticDemo";
-import * as serviceWorker from "./serviceWorker";
+import "staticDemo";
 
 import { App } from "App";
 import "styles/index.scss";
@@ -23,8 +22,5 @@ ReactDOM.render(
 			</PersistGate>
 		</Provider>
 	</React.StrictMode>,
-	document.getElementById("root")
+	document.getElementById("root"),
 );
-
-if (IS_STATIC_DEMO) serviceWorker.unregister();
-else serviceWorker.register();

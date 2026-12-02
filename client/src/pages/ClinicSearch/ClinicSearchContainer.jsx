@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getIsVet, getIsDemo } from "redux/user/user-selectors";
@@ -26,5 +25,5 @@ const ClinicSearchContainer = (props) => <ClinicSearch {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(ClinicSearchContainer);

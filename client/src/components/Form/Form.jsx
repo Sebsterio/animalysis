@@ -1,4 +1,3 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { TextField, MenuItem, Button } from "@material-ui/core";
 import { capitalize } from "utils/string";

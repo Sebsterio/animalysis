@@ -1,4 +1,3 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { List, ListItem, ListItemIcon, ListItemText } from "@material-ui/core";
 import ArrowRightAltRoundedIcon from "@material-ui/icons/ArrowRightAltRounded";

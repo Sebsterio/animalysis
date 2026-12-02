@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Redirect, Link as RouterLink } from "react-router-dom";
 import { makeStyles } from "@material-ui/core/styles";
 
@@ -89,7 +89,6 @@ export const Profile = ({ match, history, fetchClient, getPets }) => {
 						children="Send an email"
 						component="a"
 						href={"mailto:" + email}
-						target="_blank"
 						disabled={!email}
 						fullWidth
 						color="primary"

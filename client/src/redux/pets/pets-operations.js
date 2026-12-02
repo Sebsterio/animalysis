@@ -22,52 +22,56 @@ export const addDemoPet = () => (dispatch) => dispatch($.addPet(demoPet));
 // POST pet to db
 // add petId and update dateModified to user (server & redux)
 // go to Pet page
-export const addPet = ({ formData }) => async (dispatch, getState) => {
-	const endpoint = "/api/pet/create";
-	const clinicId = getClinicId(getState());
-	const data = JSON.stringify({ ...formData, clinicId });
-	const config = getTokenConfig(getState());
-	dispatch($.addStart());
-	return axios
-		.post(endpoint, data, config)
-		.then((res) => {
-			const { id, dateCreated } = res.data;
-			dispatch($.addSuccess());
-			dispatch($.addPet({ ...formData, id }));
-			dispatch(modifyUser({ dateModified: dateCreated }));
-			return;
-		})
-		.catch((err) => {
-			dispatch($.addFail());
-			dispatch(error(err));
-		});
-};
+export const addPet =
+	({ formData }) =>
+	async (dispatch, getState) => {
+		const endpoint = "/api/pet/create";
+		const clinicId = getClinicId(getState());
+		const data = JSON.stringify({ ...formData, clinicId });
+		const config = getTokenConfig(getState());
+		dispatch($.addStart());
+		return axios
+			.post(endpoint, data, config)
+			.then((res) => {
+				const { id, dateCreated } = res.data;
+				dispatch($.addSuccess());
+				dispatch($.addPet({ ...formData, id }));
+				dispatch(modifyUser({ dateModified: dateCreated }));
+				return;
+			})
+			.catch((err) => {
+				dispatch($.addFail());
+				dispatch(error(err));
+			});
+	};
 
 // ----------------- modifyPet & modifyAllPets ---------------------
 
 // POST pet to db
 // update dateModified of user (server & redux)
 // go to Pet page
-export const modifyPet = ({ id, formData }) => async (dispatch, getState) => {
-	const endpoint = "/api/pet/update";
-	const reqData = JSON.stringify({ id, formData });
-	const config = getTokenConfig(getState());
-	dispatch($.updateStart());
-	return axios
-		.post(endpoint, reqData, config)
-		.then((res) => {
-			const { dateUpdated } = res.data;
-			const newFormData = { ...formData, dateUpdated };
-			dispatch($.updateSuccess());
-			dispatch($.modifyPet({ id, formData: newFormData }));
-			dispatch(modifyUser({ dateModified: dateUpdated }));
-			return;
-		})
-		.catch((err) => {
-			dispatch($.updateFail());
-			dispatch(error(err));
-		});
-};
+export const modifyPet =
+	({ id, formData }) =>
+	async (dispatch, getState) => {
+		const endpoint = "/api/pet/update";
+		const reqData = JSON.stringify({ id, formData });
+		const config = getTokenConfig(getState());
+		dispatch($.updateStart());
+		return axios
+			.post(endpoint, reqData, config)
+			.then((res) => {
+				const { dateUpdated } = res.data;
+				const newFormData = { ...formData, dateUpdated };
+				dispatch($.updateSuccess());
+				dispatch($.modifyPet({ id, formData: newFormData }));
+				dispatch(modifyUser({ dateModified: dateUpdated }));
+				return;
+			})
+			.catch((err) => {
+				dispatch($.updateFail());
+				dispatch(error(err));
+			});
+	};
 
 export const modifyAllPets = (formData) => (dispatch, getState) => {
 	const pets = getAllPets(getState());
@@ -134,19 +138,21 @@ export const addReportToPet = (data) => (dispatch, getState) => {
 // ------------------------ resendReport ----------------------------
 
 // Attempt to send report by email
-export const resendReport = ({ id, petId }) => (dispatch, getState) => {
-	const endpoint = "/api/report/resend";
-	const reqData = JSON.stringify({ id, petId });
-	const config = getTokenConfig(getState());
-	dispatch($.sendReportStart({ id, petId }));
-	axios
-		.post(endpoint, reqData, config)
-		.then(() => dispatch($.sendReportSuccess({ id, petId })))
-		.catch((err) => {
-			dispatch($.sendReportFail({ id, petId }));
-			dispatch(error(err));
-		});
-};
+export const resendReport =
+	({ id, petId }) =>
+	(dispatch, getState) => {
+		const endpoint = "/api/report/resend";
+		const reqData = JSON.stringify({ id, petId });
+		const config = getTokenConfig(getState());
+		dispatch($.sendReportStart({ id, petId }));
+		axios
+			.post(endpoint, reqData, config)
+			.then(() => dispatch($.sendReportSuccess({ id, petId })))
+			.catch((err) => {
+				dispatch($.sendReportFail({ id, petId }));
+				dispatch(error(err));
+			});
+	};
 
 // ---------------- syncReports & syncAllReports -------------------
 
@@ -188,22 +194,24 @@ export const syncAllReports = () => (dispatch, getState) => {
 // ---------------------- modifyReport ---------------------------
 
 // POST an update to report; spread data + dateUpdated in store on success
-export const modifyReport = ({ id, update }) => (dispatch, getState) => {
-	const endpoint = "/api/report/update";
-	const reqData = JSON.stringify({ id, update });
-	const config = getTokenConfig(getState());
-	axios
-		.post(endpoint, reqData, config)
-		.then((res) => {
-			const { dateUpdated } = res.data;
-			const data = { ...update, dateUpdated };
-			const petId = getReportById(getState(), id).petId;
-			dispatch($.modifyReport({ id, petId, data }));
-		})
-		.catch((err) => {
-			dispatch(error(err));
-		});
-};
+export const modifyReport =
+	({ id, update }) =>
+	(dispatch, getState) => {
+		const endpoint = "/api/report/update";
+		const reqData = JSON.stringify({ id, update });
+		const config = getTokenConfig(getState());
+		axios
+			.post(endpoint, reqData, config)
+			.then((res) => {
+				const { dateUpdated } = res.data;
+				const data = { ...update, dateUpdated };
+				const petId = getReportById(getState(), id).petId;
+				dispatch($.modifyReport({ id, petId, data }));
+			})
+			.catch((err) => {
+				dispatch(error(err));
+			});
+	};
 
 // ------------------------ deletePet ----------------------------
 
@@ -211,23 +219,25 @@ export const modifyReport = ({ id, update }) => (dispatch, getState) => {
 // remove petId from user and update dateModified (server & redux)
 // clear survey if it was initialized for the deleted pet
 // go to Home
-export const deletePet = ({ id, history }) => async (dispatch, getState) => {
-	const endpoint = `/api/pet/${id}`;
-	const config = getTokenConfig(getState());
-	dispatch($.deleteStart());
-	return axios
-		.delete(endpoint, config)
-		.then((res) => {
-			const { dateModified } = res.data;
-			dispatch($.deleteSuccess());
-			dispatch($.deletePet({ id }));
-			dispatch(modifyUser({ dateModified }));
-			const surveyPetId = getPetId(getState());
-			if (surveyPetId === id) dispatch(clearSurvey());
-			if (history) history.push("/");
-		})
-		.catch((err) => {
-			dispatch($.deleteFail());
-			dispatch(error(err));
-		});
-};
+export const deletePet =
+	({ id, history }) =>
+	async (dispatch, getState) => {
+		const endpoint = `/api/pet/${id}`;
+		const config = getTokenConfig(getState());
+		dispatch($.deleteStart());
+		return axios
+			.delete(endpoint, config)
+			.then((res) => {
+				const { dateModified } = res.data;
+				dispatch($.deleteSuccess());
+				dispatch($.deletePet({ id }));
+				dispatch(modifyUser({ dateModified }));
+				const surveyPetId = getPetId(getState());
+				if (surveyPetId === id) dispatch(clearSurvey());
+				if (history) history.push("/");
+			})
+			.catch((err) => {
+				dispatch($.deleteFail());
+				dispatch(error(err));
+			});
+	};

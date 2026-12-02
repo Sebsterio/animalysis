@@ -1,4 +1,3 @@
-import React from "react";
 import { MenuButton, Form } from "./index";
 import { Page, Nav } from "components";
 import { subroutes } from "../Account-constants";

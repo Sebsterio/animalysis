@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 import {
 	getIsError,
@@ -25,5 +24,5 @@ export const withError = (Component) =>
 		(dispatch) => ({
 			setError: (data) => dispatch(setError(data)),
 			clearError: (data) => dispatch(clearError(data)),
-		})
+		}),
 	)((props) => <Component {...props} />);

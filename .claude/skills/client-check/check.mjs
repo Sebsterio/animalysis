@@ -1,27 +1,25 @@
-// Quiet client checks. Usage: node check.mjs [build|ci|dev]
+// Quiet client checks. Usage: node check.mjs [build|dev]
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
 const mode = process.argv[2] || "build";
-if (!["build", "ci", "dev"].includes(mode)) {
-	console.error("Usage: check.mjs [build|ci|dev]");
+if (!["build", "dev"].includes(mode)) {
+	console.error("Usage: check.mjs [build|dev]");
 	process.exit(2);
 }
 const client = path.resolve(import.meta.dirname, "../../../client");
 const log = path.join(os.tmpdir(), `animalysis-${mode}.log`);
 const MAX_LINES = 40;
+const stripAnsi = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
 
-const env = { ...process.env, BROWSER: "none" };
-delete env.CI;
-if (mode === "ci") env.CI = "true";
-if (mode === "dev") env.PORT = "3987";
-
+const command =
+	mode === "dev" ? "npm run dev -- --port 3987 --strictPort" : "npm run build";
 let out = "";
-const child = spawn(`npm run ${mode === "dev" ? "start" : "build"}`, {
+const child = spawn(command, {
 	cwd: client,
-	env,
+	env: process.env,
 	shell: true,
 	detached: process.platform !== "win32",
 	stdio: ["ignore", "pipe", "pipe"],
@@ -44,12 +42,11 @@ const finish = (ok) => {
 	clearTimeout(timer);
 	killTree();
 	fs.writeFileSync(log, out);
-	const clean = out.replace(/\x1b\[[0-9;]*m/g, "");
 	if (ok) {
-		const warnings = /Compiled with warnings/.test(clean);
-		console.log(`PASS ${mode}${warnings ? " (with warnings, see log)" : ""}`);
+		console.log(`PASS ${mode}`);
 	} else {
-		const at = clean.search(/Failed to compile|npm error|Error:/);
+		const clean = stripAnsi(out);
+		const at = clean.search(/error during build|\berror\b|npm error/i);
 		const lines = clean
 			.slice(Math.max(at, 0))
 			.split("\n")
@@ -61,11 +58,23 @@ const finish = (ok) => {
 };
 const timer = setTimeout(() => finish(false), 5 * 60 * 1000);
 
+// Dev: once Vite is ready, request the entry module so that it gets transformed
+let requested = false;
 const onData = (d) => {
 	out += d;
-	if (mode !== "dev") return;
-	if (/Compiled (successfully|with warnings)/.test(out)) finish(true);
-	else if (/Failed to compile/.test(out)) setTimeout(() => finish(false), 1000);
+	if (mode !== "dev" || requested) return;
+	const url = stripAnsi(out).match(/Local:\s+(http\S+)/)?.[1];
+	if (!url) return;
+	requested = true;
+	fetch(new URL("/src/index.jsx", url))
+		.then(async (res) => {
+			if (!res.ok) out += `\nError: ${res.status} ${(await res.text()).slice(0, 2000)}`;
+			setTimeout(() => finish(res.ok), 500);
+		})
+		.catch((err) => {
+			out += `\nError: ${err.message}`;
+			finish(false);
+		});
 };
 child.stdout.on("data", onData);
 child.stderr.on("data", onData);

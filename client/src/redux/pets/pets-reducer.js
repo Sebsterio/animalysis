@@ -87,7 +87,7 @@ const reportsReducer = (state = INITIAL_STATE, action) => {
 
 		case $.ADD_PET: {
 			return makeState(state, "list", (list) =>
-				makeArrayWithUnshiftedItems(list, action.payload)
+				makeArrayWithUnshiftedItems(list, action.payload),
 			);
 		}
 
@@ -99,7 +99,7 @@ const reportsReducer = (state = INITIAL_STATE, action) => {
 		case $.DELETE_PET: {
 			const { id } = action.payload;
 			return makeState(state, "list", (list) =>
-				makeArrayWithRemovedItems(list, null, (pet) => pet.id === id)
+				makeArrayWithRemovedItems(list, null, (pet) => pet.id === id),
 			);
 		}
 
@@ -108,7 +108,7 @@ const reportsReducer = (state = INITIAL_STATE, action) => {
 		case $.SET_REPORTS: {
 			const { id, data } = action.payload;
 			return makeModifiedPet(state, id, (pet) =>
-				makeState(pet, "reports", () => [...data])
+				makeState(pet, "reports", () => [...data]),
 			);
 		}
 
@@ -116,8 +116,8 @@ const reportsReducer = (state = INITIAL_STATE, action) => {
 			const { petId } = action.payload;
 			return makeModifiedPet(state, petId, (pet) =>
 				makeState(pet, "reports", (reports) =>
-					makeSortedArray(reports, byDateCreated_descending)
-				)
+					makeSortedArray(reports, byDateCreated_descending),
+				),
 			);
 		}
 
@@ -125,8 +125,8 @@ const reportsReducer = (state = INITIAL_STATE, action) => {
 			const { petId } = action.payload;
 			return makeModifiedPet(state, petId, (pet) =>
 				makeState(pet, "reports", (reports) =>
-					makeArrayWithUnshiftedItems(reports, { ...action.payload })
-				)
+					makeArrayWithUnshiftedItems(reports, { ...action.payload }),
+				),
 			);
 		}
 

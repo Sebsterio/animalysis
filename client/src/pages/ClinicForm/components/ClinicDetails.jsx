@@ -1,4 +1,3 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 
 import Typography from "@material-ui/core/Typography";
@@ -97,7 +96,6 @@ export const ClinicDetails = ({
 				children="Send an email"
 				component="a"
 				href={"mailto:" + email}
-				target="_blank"
 				disabled={!email}
 				fullWidth
 				variant="outlined"

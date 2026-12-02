@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 
 import { getIsReadOnly } from "redux/user/user-selectors";
@@ -36,5 +35,5 @@ const VetReportsContainer = (props) => <VetReports {...props} />;
 
 export default connect(
 	mapStateToProps,
-	mapDispatchToProps
+	mapDispatchToProps,
 )(VetReportsContainer);

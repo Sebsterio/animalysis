@@ -1,4 +1,3 @@
-import React from "react";
 import { connect } from "react-redux";
 import { getAllPets } from "redux/pets/pets-selectors";
 import { convertPets } from "redux/pets/pets-utils";
@@ -9,7 +8,7 @@ const mapStateToProps = (state) => ({
 	pets: convertPets(getAllPets(state)),
 });
 
-const mapDispatchToProps = (dispatch) => ({});
+const mapDispatchToProps = () => ({});
 
 const HomeContainer = (props) => <Home {...props} />;
 

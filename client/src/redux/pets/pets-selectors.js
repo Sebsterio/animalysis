@@ -18,7 +18,7 @@ export const getPetById = (state, id) =>
 
 export const getPetByName = (state, name) =>
 	getAllPets(state).find(
-		(pet) => pet.name.toLowerCase() === name.toLowerCase()
+		(pet) => pet.name.toLowerCase() === name.toLowerCase(),
 	);
 
 export const getPetsByUserId = (state, userId) =>
@@ -34,7 +34,7 @@ export const isNameUnique = (state, name) =>
 export const getAllPetReports = (state) =>
 	getAllPets(state).reduce(
 		(acc, pet) => (pet.reports ? [...acc, ...pet.reports] : acc),
-		[]
+		[],
 	);
 
 export const getAllReportsAugmented = (state) =>

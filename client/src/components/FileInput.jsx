@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { withError } from "HOC";
 import { IS_STATIC_DEMO } from "staticDemo";
 import { getImageDataUrl } from "utils/image";
@@ -69,5 +69,5 @@ export const FileInput = withError(
 				</label>
 			</div>
 		);
-	}
+	},
 );

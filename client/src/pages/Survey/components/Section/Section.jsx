@@ -1,11 +1,10 @@
-import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { Box, Typography, MobileStepper } from "@material-ui/core";
 import { LinkBlock } from "components";
 
 // ---------------------------------------------------------------
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
 	container: {
 		textAlign: "center",
 	},

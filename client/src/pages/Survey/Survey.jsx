@@ -1,4 +1,3 @@
-import React from "react";
 import { Page } from "components";
 import { Section, Question, Nav, AlertModal } from "./components";
 

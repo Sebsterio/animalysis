@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { makeStyles } from "@material-ui/core/styles";
 import { Typography, Button, Dialog } from "@material-ui/core";
@@ -124,12 +124,12 @@ const Report = ({
 									dateSeen
 										? "Recieved by clinic"
 										: sent
-										? "Report sent"
-										: sending
-										? "Sending..."
-										: isDemo
-										? "Posting reports is disabled in demo"
-										: "Report not sent!"
+											? "Report sent"
+											: sending
+												? "Sending..."
+												: isDemo
+													? "Posting reports is disabled in demo"
+													: "Report not sent!"
 								}
 								color={sent || sending ? "textSecondary" : "secondary"}
 							/>

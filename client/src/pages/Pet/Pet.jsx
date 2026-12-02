@@ -1,4 +1,3 @@
-import React from "react";
 import { Redirect } from "react-router-dom";
 import { Footer, PetDetails } from "./components";
 import { Page, Stack, PetSnippet, ReportsList } from "components";

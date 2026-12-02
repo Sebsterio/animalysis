@@ -95,7 +95,7 @@ export const Navbar = ({ routes, isSuperuser, isDemo }) => {
 												primaryTypographyProps={{ variant: "h4" }}
 											/>
 										</ListItem>
-									)
+									),
 							)}
 						</List>
 					</Drawer>

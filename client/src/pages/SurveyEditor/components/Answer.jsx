@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import TextField from "@material-ui/core/TextField";
 import Typography from "@material-ui/core/Typography";
 import MenuItem from "@material-ui/core/MenuItem";
@@ -78,7 +78,7 @@ export const Answer = ({
 		target.includes(section.name);
 
 	const areAllOptionalSectionsAddedAsFollowUps = optionalSections.every(
-		(section) => target.includes(section.name)
+		(section) => target.includes(section.name),
 	);
 
 	const isFollowUpInOptionalQueue = (sectionName) =>
@@ -98,7 +98,7 @@ export const Answer = ({
 		if (description) newAnswer.description = description;
 		if (condition) newAnswer.condition = condition;
 		if (alert > 0) newAnswer.alert = alert;
-		if (!!target.length) newAnswer.followUp = { after, target };
+		if (target.length) newAnswer.followUp = { after, target };
 		return newAnswer;
 	};
 
@@ -413,7 +413,7 @@ export const Answer = ({
 								{optionalSections
 									// Prevent linking the same section twice
 									.filter(
-										(section) => !isOptionalSectionAddedAsFollowUp(section)
+										(section) => !isOptionalSectionAddedAsFollowUp(section),
 									)
 									.map(({ name, title }) => (
 										<MenuItem value={name} key={name} children={title} />

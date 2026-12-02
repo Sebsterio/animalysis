@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 
 import { Box, Button, Typography, TextField } from "@material-ui/core";
@@ -103,15 +103,15 @@ const Question = ({
 								/>
 							</Box>
 						);
-				  })()
+					})()
 				: // type: select-one | select-multiple
-				  answers.map(
+					answers.map(
 						({ text, followUp, alert, imageUrl, description }, answerIndex) => {
 							const isSelected = isAnswerSelected(answerIndex);
 							const handleClick = () =>
 								handleAnswer(
 									{ answerIndex, followUp, alert, isSelected },
-									history
+									history,
 								);
 							const hasMargin =
 								someAnswersHaveInfo && !imageUrl && !description;
@@ -135,8 +135,8 @@ const Question = ({
 									)}
 								</Box>
 							);
-						}
-				  )}
+						},
+					)}
 
 			{(!!imageUrl || !!description) && (
 				<div className={c.infoContainer}>

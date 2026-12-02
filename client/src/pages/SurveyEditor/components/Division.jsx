@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 import Paper from "@material-ui/core/Paper";
 import Typography from "@material-ui/core/Typography";
@@ -169,6 +169,6 @@ export const Division = ({
 	return editing === "config"
 		? configEditor
 		: editing === "fields"
-		? fieldsEditor
-		: viewer;
+			? fieldsEditor
+			: viewer;
 };

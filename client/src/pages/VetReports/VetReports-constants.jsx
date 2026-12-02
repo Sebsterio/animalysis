@@ -1,4 +1,3 @@
-import React from "react";
 import FiberManualRecordIcon from "@material-ui/icons/FiberManualRecord";
 import { alertData } from "components";
 import { getDateString } from "utils/date";

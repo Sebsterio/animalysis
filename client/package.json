@@ -3,48 +3,53 @@
 	"version": "0.1.0",
 	"author": "Sebastian Rosloniec <sebastian.rosloniec@gmail.com>",
 	"private": true,
-	"proxy": "http://localhost:5000/",
-	"secure": false,
+	"type": "module",
 	"scripts": {
-		"start": "react-scripts start",
-		"build": "react-scripts build",
-		"test": "react-scripts test",
-		"eject": "react-scripts eject"
+		"start": "vite",
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"test:e2e": "playwright test",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"dependencies": {
 		"@material-ui/core": "^4.12.4",
 		"@material-ui/icons": "^4.11.3",
 		"@material-ui/lab": "^4.0.0-alpha.61",
-		"@testing-library/jest-dom": "^4.2.4",
-		"@testing-library/react": "^9.5.0",
-		"@testing-library/user-event": "^7.2.1",
-		"axios": "^0.20.0",
+		"axios": "^1.21.1",
 		"classnames": "^2.5.1",
+		"nanoid": "^6.0.2",
 		"react": "^16.14.0",
 		"react-dom": "^16.14.0",
 		"react-redux": "^7.2.9",
 		"react-router-dom": "^5.3.4",
-		"react-scripts": "^5.0.1",
 		"redux": "^4.2.1",
 		"redux-logger": "^3.0.6",
 		"redux-persist": "^6.0.0",
 		"redux-thunk": "^2.4.2",
-		"sass": "^1.108.2",
-		"shortid": "^2.2.17"
+		"sass": "^1.108.2"
 	},
-	"eslintConfig": {
-		"extends": "react-app"
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"@playwright/test": "^1.65.2",
+		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/react": "^12.1.5",
+		"@testing-library/user-event": "^14.6.14",
+		"@vitejs/plugin-react": "^6.3.1",
+		"@vitest/coverage-v8": "^5.1.2",
+		"eslint": "^9.39.5",
+		"eslint-plugin-react": "^7.37.5",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"globals": "^17.15.0",
+		"jsdom": "^31.0.1",
+		"prettier": "^3.10.1",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
 	}
 }

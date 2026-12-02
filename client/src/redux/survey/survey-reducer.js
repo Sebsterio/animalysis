@@ -25,13 +25,13 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 
 		case $.PUSH_LOCATION_TO_HISTORY: {
 			return makeState(state, "history", (currentHistory) =>
-				makeArrayWithPushedItems(currentHistory, action.payload)
+				makeArrayWithPushedItems(currentHistory, action.payload),
 			);
 		}
 
 		case $.POP_LOCATION_FROM_HISTORY: {
 			return makeState(state, "history", (currentHistory) =>
-				makeArrayWithPoppedItem(currentHistory)
+				makeArrayWithPoppedItem(currentHistory),
 			);
 		}
 
@@ -46,7 +46,7 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 				makeArrayWithModifiedItems(currentHistory, -1, (location) => ({
 					...location,
 					answer: action.payload,
-				}))
+				})),
 			);
 		}
 
@@ -56,9 +56,9 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 					...location,
 					answer: makeArrayWithAddedUniqueItems(
 						arrayify(location.answer),
-						action.payload
+						action.payload,
 					),
-				}))
+				})),
 			);
 		}
 
@@ -68,9 +68,9 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 					...location,
 					answer: makeArrayWithRemovedItems(
 						arrayify(location.answer),
-						action.payload
+						action.payload,
 					),
-				}))
+				})),
 			);
 		}
 
@@ -83,20 +83,20 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 		case $.PUSH_LOCATIONS_TO_QUEUE: {
 			const { newLocations } = action.payload;
 			return makeState(state, "queue", (currentQueue) =>
-				makeArrayWithPushedItems(currentQueue, newLocations)
+				makeArrayWithPushedItems(currentQueue, newLocations),
 			);
 		}
 
 		case $.UNSHIFT_LOCATIONS_TO_QUEUE: {
 			const { newLocations } = action.payload;
 			return makeState(state, "queue", (currentQueue) =>
-				makeArrayWithUnshiftedItems(currentQueue, newLocations)
+				makeArrayWithUnshiftedItems(currentQueue, newLocations),
 			);
 		}
 
 		case $.SHIFT_NEXT_LOCATION_FROM_QUEUE: {
 			return makeState(state, "queue", (currentQueue) =>
-				makeArrayWithShiftedItem(currentQueue)
+				makeArrayWithShiftedItem(currentQueue),
 			);
 		}
 
@@ -108,7 +108,7 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 					newItems: newLocations,
 					targets: after,
 					targetSelector: (location, target) => location.sectionName === target,
-				})
+				}),
 			);
 		}
 
@@ -117,7 +117,7 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 			const selector = (location) =>
 				!!location.addedBy && location.addedBy.historyIndex === historyIndex;
 			return makeState(state, "queue", (currentQueue) =>
-				makeArrayWithRemovedItems(currentQueue, null, selector)
+				makeArrayWithRemovedItems(currentQueue, null, selector),
 			);
 		}
 
@@ -133,13 +133,13 @@ const surveyReducer = (state = INITIAL_STATE, action) => {
 
 		case $.ADD_TO_OPTIONAL_QUEUE: {
 			return makeState(state, "optionalQueue", (currentQueue) =>
-				makeArrayWithAddedUniqueItems(currentQueue, action.payload)
+				makeArrayWithAddedUniqueItems(currentQueue, action.payload),
 			);
 		}
 
 		case $.REMOVE_FROM_OPTIONAL_QUEUE: {
 			return makeState(state, "optionalQueue", (currentQueue) =>
-				makeArrayWithRemovedItems(currentQueue, action.payload)
+				makeArrayWithRemovedItems(currentQueue, action.payload),
 			);
 		}
 

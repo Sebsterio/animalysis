@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Redirect } from "react-router-dom";
 
 import { Page, Nav, Form, isFormFilled, ConfirmDialog } from "components";
@@ -38,7 +38,7 @@ export const PetForm = ({
 	const { name } = match.params;
 	const matchedPet = name ? getPet(name) : null;
 	const [pet, setPet] = useState(
-		matchedPet ? { ...matchedPet } : { ...defaultPet }
+		matchedPet ? { ...matchedPet } : { ...defaultPet },
 	);
 
 	// Set up toggle-able section controls
